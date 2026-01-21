@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Odd One Out Game</title>
+  <link rel="stylesheet" href="odd.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="card">
+      <h1>🧠 Odd One Out</h1>
+      <p class="subtitle">Find the one different object. The higher the level, the harder it gets 👀</p>
+
+      <div class="formRow">
+        <label for="playerName">Player Name</label>
+        <input id="playerName" type="text" placeholder="Contoh: Faiz Hazim" maxlength="20" />
+        <small id="nameHint" class="hint">* Name looks good, you can start!</small>
+      </div>
+
+      <div class="btnRow">
+        <button id="btnStart" class="btn primary" disabled>Start Game</button>
+        <button id="btnHow" class="btn ghost" type="button">How to Play</button>
+      </div>
+
+      <div id="howPanel" class="howPanel hidden">
+        <ul>
+          <li>A grid will appear with many similar objects</li>
+          <li>One object will be different</li>
+          <li>Click the different object to level up</li>
+          <li>Wrong click → you lose a life</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="hidden">
+      <header class="hud card">
+        <div class="hudLeft">
+          <div class="chip">👤 <span id="hudName">Player</span></div>
+          <div class="chip">⭐ Score: <span id="hudScore">0</span></div>
+          <div class="chip">🎚 Level: <span id="hudLevel">1</span></div>
+          <div class="chip">❤️ Lives: <span id="hudLives">3</span></div>
+        </div>
+        <div class="hudRight">
+          <div class="chip">⏱ Time: <span id="hudTime">00:00</span></div>
+          <button id="btnQuit" class="btn danger" type="button">Quit</button>
+        </div>
+      </header>
+
+      <main class="card playArea">
+        <div class="titleRow">
+          <h2 id="levelTitle">Level 1</h2>
+          <p id="levelDesc" class="subtitle">Diferrent color</p>
+        </div>
+
+        <div id="grid" class="grid" aria-label="Odd one out grid"></div>
+
+        <div class="tipRow">
+          <span id="tip" class="hint">Tips: Focus on what "a little diferrent"😉</span>
+        </div>
+      </main>
+    </section>
+
+    <!-- END MODAL -->
+    <div id="endModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modalBox card">
+        <h2 id="endTitle">Game Over</h2>
+        <p class="subtitle" id="endSubtitle">Nice try!</p>
+
+        <div class="summary">
+          <div class="sumItem">👤 Name: <b id="sumName">-</b></div>
+          <div class="sumItem">⭐ Score: <b id="sumScore">0</b></div>
+          <div class="sumItem">🎚 Highest Level: <b id="sumLevel">1</b></div>
+          <div class="sumItem">⏱ Playtime: <b id="sumTime">00:00</b></div>
+          <div class="sumItem">📅 End on: <b id="sumEndedAt">-</b></div>
+        </div>
+
+        <div class="btnRow">
+          <button id="btnRestart" class="btn primary" type="button">Play Again</button>
+          <button id="btnBackHome" class="btn ghost" type="button">Back Home</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="odd.js"></script>
+</body>
+</html>

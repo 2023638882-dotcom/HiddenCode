@@ -1,0 +1,49 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+
+body{
+  background:linear-gradient(#87ceeb,#005f99);
+  color:white;
+  text-align:center;
+}
+
+/* Homepage */
+.home{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.home-box{
+  background:rgba(0,0,0,0.6);
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 0 30px black;
+}
+
+.home-box h1{font-size:2.5rem;margin-bottom:10px;}
+.home-box button{
+  margin-top:20px;
+  padding:12px 30px;
+  font-size:1rem;
+  border:none;
+  border-radius:30px;
+  background:#00ffcc;
+  cursor:pointer;
+}
+.home-box button:hover{background:white;}
+
+/* Game */
+.game h1{margin-top:20px;}
+canvas{
+  margin-top:20px;
+  background:linear-gradient(#1ec8ff,#003f66);
+  border-radius:12px;
+  box-shadow:0 0 20px black;
+}
+
+#score{
+  margin-top:15px;
+  font-size:1.3rem;
+  color:#00ffcc;
+}

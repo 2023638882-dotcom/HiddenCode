@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Room | HiddenCode</title>
+    <link rel="stylesheet" href="games1.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🧩 Escape Room</h1>
+        <p class="story">
+            Choose your difficulty and solve all puzzles to escape the room!
+        </p>
+
+        <!-- Difficulty selection -->
+        <div class="difficulty-box">
+            <button onclick="startGame('easy')">Easy</button>
+            <button onclick="startGame('medium')">Medium</button>
+            <button onclick="startGame('hard')">Hard</button>
+        </div>
+
+        <!-- Puzzle box -->
+        <div class="puzzle-box hidden">
+            <div class="progress">
+                Puzzle <span id="currentPuzzle">1</span> / <span id="totalPuzzles">1</span>
+            </div>
+            <p class="clue" id="clueText"></p>
+            <input type="text" id="codeInput" placeholder="Enter secret code">
+            <button onclick="checkCode()">Unlock</button>
+            <p id="message"></p>
+        </div>
+
+        <div class="door hidden" id="door">
+            🚪 The door opens! You escaped! 🎉
+        </div>
+
+        <a href="games1.html" class="back-btn">⬅ Back to Games</a>
+    </div>
+
+    <script src="games1.js"></script>
+</body>
+</html>
+

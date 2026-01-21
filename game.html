@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Memory Card Game</title>
+  <link rel="stylesheet" href="game.css" />
+</head>
+
+<body>
+  <!-- START SCREEN -->
+  <div class="start" id="startScreen" aria-hidden="false">
+    <div class="start-card">
+      <div class="start-head">
+        <div class="badge">🂠</div>
+        <div>
+          <h1>MATCHY MATCH!</h1>
+          <p class="sub">Choose mode → enter names → start</p>
+        </div>
+      </div>
+
+      <div class="start-section">
+        <div class="label">Mode</div>
+        <div class="segmented" role="tablist" aria-label="Choose mode">
+          <button class="seg" id="pickPvE" aria-selected="true">VS Robot</button>
+          <button class="seg" id="pickPvP" aria-selected="false">Player 2</button>
+        </div>
+      </div>
+
+      <div class="start-section">
+        <div class="label">Board Size</div>
+        <select id="sizeSelect" class="select">
+          <option value="4">4 x 4 (16)</option>
+          <option value="6">6 x 4 (24)</option>
+        </select>
+      </div>
+
+      <div class="start-section">
+        <div class="label">Names</div>
+        <div class="names">
+          <input id="p1Name" class="input" type="text" placeholder="Player 1 name" value="Player 1">
+          <input id="p2Name" class="input" type="text" placeholder="Player 2 name" value="Robot" disabled>
+        </div>
+        <p class="hint" id="startHint">VS robot: Single player mode</p>
+      </div>
+
+      <div class="start-actions">
+        <button id="startBtn" class="btn primary">Start Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME APP -->
+  <div class="app" id="app" aria-hidden="true">
+    <header class="topbar">
+      <div class="title">
+        <span class="logo">🂠</span>
+        <div>
+          <h2>MATCHY MATCH!</h2>
+          <p class="sub" id="modeText">VS Robot</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="backBtn" class="btn">Menu</button>
+        <button id="restartBtn" class="btn primary">Restart</button>
+        <button id="newBtn" class="btn">Shuffle</button>
+      </div>
+    </header>
+
+    <section class="hud">
+      <div class="stats">
+        <div class="stat">
+          <span class="k">Turn</span>
+          <span class="v" id="turnText">Player 1</span>
+        </div>
+        <div class="stat">
+          <span class="k" id="p1Label">Player 1</span>
+          <span class="v" id="p1Score">0</span>
+        </div>
+        <div class="stat">
+          <span class="k" id="p2Label">Robot</span>
+          <span class="v" id="p2Score">0</span>
+        </div>
+        <div class="stat">
+          <span class="k">Pairs Left</span>
+          <span class="v" id="pairsLeft">0</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="main">
+      <div class="board-wrap">
+        <div id="board" class="board" aria-label="Memory board"></div>
+      </div>
+      <div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
+    </main>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="bgm" src="bgsound.mp3" preload="auto" loop></audio>
+
+  <!-- Small sound button (bottom-right) -->
+  <button class="sound-btn" id="soundBtn" aria-label="Toggle sound" title="Sound">
+    <span id="soundIcon">🔇</span>
+  </button>
+
+  <!-- WIN MODAL -->
+  <div class="modal" id="winModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <h3 id="winTitle">Game Over</h3>
+      <p id="winMsg" class="modal-msg"></p>
+
+      <div class="modal-scores">
+        <div class="ms">
+          <span class="k" id="mP1">Player 1</span>
+          <span class="v" id="mS1">0</span>
+        </div>
+        <div class="ms">
+          <span class="k" id="mP2">Player 2</span>
+          <span class="v" id="mS2">0</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn primary" id="playAgainBtn">Play Again</button>
+        <button class="btn" id="closeModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

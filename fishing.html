@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fishing Adventure</title>
+  <link rel="stylesheet" href="fishing.css">
+</head>
+<body>
+
+<div class="home" id="home">
+  <div class="home-box">
+    <h1>🎣 Fishing Adventure</h1>
+    <p>Catch as many fish as you can!</p>
+    <button onclick="playClick(); startGame();">Start Game</button>
+  </div>
+</div>
+
+<div class="game" id="game" style="display:none;">
+  <h1>🎣 Fishing Game</h1>
+  <p>Use arrow keys to move the hook</p>
+  <canvas id="gameCanvas" width="500" height="400"></canvas>
+  <p id="score">Score: 0</p>
+</div>
+
+<!-- Audio -->
+<audio id="bgm" src="music.mp4" loop></audio>
+<audio id="click" src="click.mp4"></audio>
+<audio id="splash" src="splash.mp4"></audio>
+
+<script src="fishing.js"></script>
+</body>
+</html>
+

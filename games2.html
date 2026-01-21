@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ghost Escape – Haunted Horror</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  overflow:hidden;
+  font-family:Arial;
+}
+
+/* === FULLSCREEN CANVAS === */
+#gameCanvas{
+  display:block;
+  margin:0 auto;
+  width:100vw;
+  height:100vh;
+  max-width:400px;
+  max-height:600px;
+}
+
+/* UI */
+#ui{
+  position:absolute;
+  top:15px;
+  left:15px;
+  color:white;
+  font-weight:bold;
+  display:none;
+  z-index:10;
+}
+#musicControl,#pauseControl{
+  position:absolute;
+  top:15px;
+  padding:8px 12px;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  z-index:10;
+}
+#musicControl{right:15px;}
+#pauseControl{right:120px;}
+
+/* Screens */
+.screen{
+  position:absolute;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.95);
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:20;
+  text-shadow: 2px 2px 10px black;
+}
+input{
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+}
+button{
+  padding:12px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  margin:10px;
+}
+
+/* Touch Controls */
+#touchControls{
+  position:absolute;
+  bottom:15px;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  z-index:10;
+}
+.touchBtn{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:24px;
+  user-select:none;
+  touch-action:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="gameCanvas" width="400" height="600"></canvas>
+
+<div id="ui">
+  Score: <span id="score">0</span><br>
+  Level: <span id="level">1</span>
+</div>
+
+<button id="musicControl" onclick="toggleMusic()">Music ON</button>
+<button id="pauseControl" onclick="togglePause()">Pause</button>
+
+<!-- Audio -->
+<audio id="bgMusic" loop preload="auto" src="https://www.fesliyanstudios.com/play-mp3/387"></audio>
+<audio id="jumpSound" preload="auto" src="https://assets.mixkit.co/sfx/preview/mixkit-game-ball-tap-2073.mp3"></audio>
+<audio id="coinSound" preload="auto" src="https://assets.mixkit.co/sfx/preview/mixkit-coin-win-notification-1992.mp3"></audio>
+
+<!-- Start Screen -->
+<div id="startScreen" class="screen">
+  <h1>👻 Ghost Escape</h1>
+  <p style="color:#ff4444; font-size:18px;">Escape the haunted forest! Run from the ghosts...</p>
+  <input id="playerName" placeholder="Enter your name">
+  <button onclick="startGame()">Start Game</button>
+</div>
+
+<!-- Game Over Screen -->
+<div id="gameOver" class="screen" style="display:none">
+  <h1>Game Over</h1>
+  <p id="finalText"></p>
+  <h3>🏆 Leaderboard</h3>
+  <ol id="leaderboard"></ol>
+  <button onclick="restart()">Restart</button>
+</div>
+
+<!-- Touch Controls -->
+<div id="touchControls">
+  <div class="touchBtn" id="leftBtn">◀️</div>
+  <div class="touchBtn" id="jumpBtn">▲</div>
+  <div class="touchBtn" id="rightBtn">▶️</div>
+</div>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const scoreEl = document.getElementById("score");
+const levelEl = document.getElementById("level");
+
+const bgMusic = document.getElementById("bgMusic");
+const jumpSound = document.getElementById("jumpSound");
+const coinSound = document.getElementById("coinSound");
+
+let runner, ghosts, coins;
+let score=0, level=1, gameRunning=false, paused=false;
+let ghostSpeed=2;
+let player="";
+let musicOn=false;
+
+/* ===== Music ===== */
+function toggleMusic(){
+  if(!musicOn){
+    bgMusic.currentTime=0;
+    bgMusic.volume=0.5;
+    bgMusic.play();
+  }else{
+    bgMusic.pause();
+  }
+  musicOn=!musicOn;
+  musicControl.innerText=musicOn?"Music OFF":"Music ON";
+}
+
+/* ===== Pause ===== */
+function togglePause(){
+  paused=!paused;
+  pauseControl.innerText=paused?"Resume":"Pause";
+}
+
+
+/* ===== Game Over ===== */
+function endGame(){
+  gameRunning=false; bgMusic.pause();
+  saveScore(player,score);
+  showLeaderboard();
+  document.getElementById("finalText").innerText=${player} scored ${score};
+  document.getElementById("gameOver").style.display="flex";
+}
+
+/* ===== Leaderboard ===== */
+function saveScore(name,score){
+  let data=JSON.parse(localStorage.getItem("leaderboard"))[];
+  data.push({name,score});
+  data=data.sort((a,b)=>b.score-a.score).slice(0,5);
+  localStorage.setItem("leaderboard",JSON.stringify(data));
+}
+function showLeaderboard(){
+  let list=document.getElementById("leaderboard");
+  list.innerHTML="";
+  let data=JSON.parse(localStorage.getItem("leaderboard"))[];
+  data.forEach(d=>{ let li=document.createElement("li"); li.innerText=${d.name} - ${d.score}; list.appendChild(li);});
+}
+function restart(){ document.getElementById("gameOver").style.display="none"; startGame();}
+</script>
+</body>
+</html>
