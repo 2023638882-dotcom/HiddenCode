@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Game Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="logo">🎮 MY GAMES</div>
+    <div class="nav-right">
+      <button class="icon-btn notif-btn">🔔</button>
+      <img src="avatar2.jpg" class="avatar" alt="Profile">
+      <button class="icon-btn logout">⍈</button>
+    </div>
+  </header>
+
+  <!-- ================= NOTIFICATION ================= -->
+  <div class="notif-panel">
+    <h4>Notifications</h4>
+    <ul>
+      <li>💬 New message received</li>
+      <li>🎮 Game invite from Alex</li>
+      <li>🏆 Achievement unlocked</li>
+    </ul>
+  </div>
+
+  <!-- ================= PROFILE MODAL ================= -->
+  <div class="profile-modal">
+    <div class="profile-box">
+      <h3>Profile Settings</h3>
+
+      <div class="avatar-upload">
+        <img src="avatar2.jpg" id="avatarPreview" class="avatar">
+        <input type="file" id="avatarInput" accept="image/*" hidden>
+        <label for="avatarInput" class="btn">Change Avatar</label>
+      </div>
+
+      <input type="text" id="username" placeholder="Username">
+      <input type="email" id="email" placeholder="Email">
+
+      <button class="btn save-btn">Save Profile</button>
+    </div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <h1>MY GAME PROJECTS</h1>
+    <p>Click any game to start playing</p>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <div class="dashboard-container">
+
+    <!-- LEFT -->
+    <div class="games-panel">
+      <div class="game-list">
+
+        <a href="odd.html" class="game-card">
+          <img src="oddd.jpg">
+          <div class="card-info">
+            <h3>Odd One</h3>
+            <span class="btn">Open Game</span>
+          </div>
+        </a>
+
+        <a href="games2.html" class="game-card">
+          <img src="ghostt.jpg">
+          <div class="card-info">
+            <h3>Escape Ghost Run</h3>
+            <span class="btn">Open Game</span>
+          </div>
+        </a>
+
+        <a href="fishing.html" class="game-card">
+          <img src="fishingg.jpeg">
+          <div class="card-info">
+            <h3>Fishing Game</h3>
+            <span class="btn">Open Game</span>
+          </div>
+        </a>
+
+        <a href="games1.html" class="game-card">
+          <img src="escapee.jpg">
+          <div class="card-info">
+            <h3>Escape Room</h3>
+            <span class="btn">Open Game</span>
+          </div>
+        </a>
+
+        <a href="game.html" class="game-card">
+          <img src="memoryy.jpg">
+          <div class="card-info">
+            <h3>Memory Card</h3>
+            <span class="btn">Open Game</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="sidebar">
+
+      <div class="progress-section">
+        <h3>Your Overall Progress</h3>
+        <div class="circular-progress">
+          <svg>
+            <circle cx="60" cy="60" r="45"></circle>
+            <circle cx="60" cy="60" r="45" class="progress"></circle>
+          </svg>
+          <div class="progress-value"><span>65%</span></div>
+        </div>
+      </div>
+
+      <div class="friends-section">
+        <h3>Friends Online</h3>
+        <ul class="friends-list">
+
+          <li class="friend online">
+            <img src="avatar2.jpg" class="friend-avatar">
+            <div class="friend-info">
+              <span class="friend-name">Alex</span>
+              <span class="friend-playing">Playing Now</span>
+            </div>
+            <span class="friend-status"></span>
+          </li>
+
+          <li class="friend online">
+            <img src="avatar5.jpg" class="friend-avatar">
+            <div class="friend-info">
+              <span class="friend-name">Mia</span>
+              <span class="friend-playing">Online</span>
+            </div>
+            <span class="friend-status"></span>
+          </li>
+
+          <li class="friend offline">
+            <img src="avatar3.png" class="friend-avatar">
+            <div class="friend-info">
+              <span class="friend-name">John</span>
+              <span class="friend-playing">Offline</span>
+            </div>
+            <span class="friend-status"></span>
+          </li>
+
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= CHAT BOX ================= -->
+<div class="chat-box">
+  <div class="chat-header">
+    <span>Friend</span>
+    <button class="close-chat">✖</button>
+  </div>
+
+  <div class="chat-messages"></div>
+
+  <div class="chat-actions">
+    <button id="inviteBtn">🎮 Invite Game</button>
+  </div>
+
+  <div class="chat-input">
+    <input type="text" placeholder="Type message...">
+    <button>➤</button>
+  </div>
+</div>
+
+<!-- ================= INVITE GAME POPUP ================= -->
+<div class="invite-popup">
+  <div class="invite-box">
+    <h3>🎮 Game Invitation</h3>
+    <p><strong id="inviteFrom">Friend</strong> invited you to play</p>
+
+    <select id="inviteGame">
+      <option value="game.html">Memory Card</option>
+      <option value="games1.html">Escape Room</option>
+      <option value="games2.html">Escape Ghost Run</option>
+    </select>
+
+    <div class="invite-actions">
+      <button class="btn cancel-btn" id="rejectInvite">Reject</button>
+      <button class="btn confirm-btn" id="acceptInvite">Accept</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LOGOUT POPUP ================= -->
+<div class="logout-popup" id="logoutPopup">
+  <div class="logout-box">
+    <h3>Logout</h3>
+    <p>Are you sure you want to logout?</p>
+
+    <div class="logout-actions">
+      <button class="btn cancel-btn" id="cancelLogout">Cancel</button>
+      <button class="btn confirm-btn" id="confirmLogout">Logout</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================= TOAST ================= -->
+<div class="toast"></div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
